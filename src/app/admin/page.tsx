@@ -4,7 +4,7 @@ import StaffLoginForm from '@/components/auth/StaffLoginForm';
 import AdminDashboard from '@/components/admin/AdminDashboard';
 import type { BrandConfig } from '@/lib/types';
 
-export const dynamic = 'force-dynamic';
+export const instant = false;
 
 export default async function AdminPage() {
   const supabase = await createServerSupabaseClient();

@@ -115,7 +115,10 @@ export default function KitchenBoard({
   const [advancingId, setAdvancingId] = useState<string | null>(null);
   const knownIdsRef = useRef<Set<string>>(new Set(initialOrders.map((o) => o.id)));
   const mutedRef = useRef(muted);
-  mutedRef.current = muted;
+
+  useEffect(() => {
+    mutedRef.current = muted;
+  }, [muted]);
 
   // Tick elapsed timers every 10s
   useEffect(() => {

@@ -163,12 +163,14 @@ export default function OrderApp({
     };
   }, [tenant.id]);
 
+  const trackedOrderId = trackedOrder?.id;
+
   // Fetch order status (used on mount and 5s polling fallback)
   const refreshTrackedOrder = useCallback(async () => {
-    if (!trackedOrder?.id || !orderToken) return;
+    if (!trackedOrderId || !orderToken) return;
     try {
       const res = await fetch(
-        `/api/orders/${trackedOrder.id}?token=${encodeURIComponent(orderToken)}`,
+        `/api/orders/${trackedOrderId}?token=${encodeURIComponent(orderToken)}`,
         { cache: 'no-store' }
       );
       if (!res.ok) return;
@@ -177,15 +179,15 @@ export default function OrderApp({
     } catch {
       // Ignore transient network errors; next poll or broadcast will recover
     }
-  }, [trackedOrder?.id, orderToken]);
+  }, [trackedOrderId, orderToken]);
 
   // Subscribe to order:{id} private channel + 5s polling fallback
   useEffect(() => {
-    if (!trackedOrder?.id || !orderToken) return;
+    if (!trackedOrderId || !orderToken) return;
 
     const supabase = createClient({ 'x-order-token': orderToken });
     const channel = supabase
-      .channel(`order:${trackedOrder.id}`, { config: { private: true } })
+      .channel(`order:${trackedOrderId}`, { config: { private: true } })
       .on('broadcast', { event: 'order_updated' }, ({ payload }) => {
         if (!payload?.status) return;
         setTrackedOrder((prev) =>
@@ -208,7 +210,7 @@ export default function OrderApp({
       clearInterval(interval);
       supabase.removeChannel(channel);
     };
-  }, [trackedOrder?.id, orderToken, refreshTrackedOrder]);
+  }, [trackedOrderId, orderToken, refreshTrackedOrder]);
 
   // Open modifier sheet with sensible defaults (first option for required single-select)
   const openItemSheet = (item: MenuItem) => {

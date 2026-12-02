@@ -3,7 +3,7 @@ import StaffLoginForm from '@/components/auth/StaffLoginForm';
 import KitchenBoard, { type KitchenOrder } from '@/components/kitchen/KitchenBoard';
 import type { OrderStatus } from '@/lib/types';
 
-export const dynamic = 'force-dynamic';
+export const instant = false;
 
 export default async function KitchenPage() {
   const supabase = await createServerSupabaseClient();

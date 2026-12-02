@@ -5,7 +5,7 @@ import { verifyTableQr } from '@/lib/qr';
 import OrderApp from '@/components/order/OrderApp';
 import type { Category, MenuItem, ModifierGroup, TenantInfo } from '@/lib/types';
 
-export const dynamic = 'force-dynamic';
+export const instant = false;
 
 export default async function OrderPage({
   searchParams,

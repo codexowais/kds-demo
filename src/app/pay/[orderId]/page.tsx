@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { createAdminClient } from '@/lib/supabase/server';
 import MockUpiCheckout from '@/components/pay/MockUpiCheckout';
 
-export const dynamic = 'force-dynamic';
+export const instant = false;
 
 export default async function PayOrderPage({
   params,

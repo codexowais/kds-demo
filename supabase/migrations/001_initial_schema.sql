@@ -592,11 +592,10 @@ CREATE POLICY "staff_read_order_events" ON public.order_events
   FOR SELECT TO authenticated
   USING (public.is_tenant_staff(tenant_id));
 
--- Realtime Authorization on realtime.messages
+-- Realtime Authorization on realtime.messages (RLS is pre-enabled on realtime.messages in Supabase)
 -- 1. Staff can subscribe to tenant:{id}:kitchen and order:{id} for their tenant
 -- 2. Customers can subscribe to order:{id} if header x-order-token matches orders.order_token
 -- 3. Customers & staff can subscribe to tenant:{id}:menu
-ALTER TABLE realtime.messages ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "staff_realtime_kitchen" ON realtime.messages
   FOR SELECT TO authenticated

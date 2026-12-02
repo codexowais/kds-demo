@@ -74,7 +74,7 @@ export default function MockUpiCheckout({
 
       setPhase('success');
       setTimeout(() => {
-        router.push(returnUrl);
+        window.location.assign(returnUrl);
       }, 650);
     } catch {
       setPhase('failed');
@@ -93,7 +93,7 @@ export default function MockUpiCheckout({
           </p>
           <button
             type="button"
-            onClick={() => router.push(returnUrl)}
+            onClick={() => window.location.assign(returnUrl)}
             className="w-full min-h-12 rounded-2xl text-white font-semibold text-sm"
             style={{ backgroundColor: primaryColor }}
           >

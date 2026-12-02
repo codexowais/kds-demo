@@ -113,6 +113,16 @@ export default function OrderApp({
   const [trackedOrder, setTrackedOrder] = useState<TrackedOrder | null>(initialTrackedOrder);
   const [orderToken, setOrderToken] = useState<string | null>(initialOrderToken);
 
+  useEffect(() => {
+    setTrackedOrder(initialTrackedOrder);
+    setOrderToken(initialOrderToken);
+    if (initialTrackedOrder) {
+      setCart([]);
+      setCartOpen(false);
+      setSubmitting(false);
+    }
+  }, [initialTrackedOrder, initialOrderToken]);
+
   const brand: BrandConfig = tenant.brand;
   const primaryColor = brand?.primaryColor || '#8B3A1E';
   const accentColor = brand?.accentColor || '#D97706';
@@ -352,6 +362,8 @@ export default function OrderApp({
 
       // Redirect to mock/real payment checkout
       const returnUrl = `/order?table=${encodeURIComponent(tableId)}&sig=${encodeURIComponent(sig)}&order=${encodeURIComponent(data.orderId)}&token=${encodeURIComponent(data.orderToken)}`;
+      setSubmitting(false);
+      setCartOpen(false);
       router.push(
         `/pay/${data.orderId}?token=${encodeURIComponent(data.orderToken)}&returnUrl=${encodeURIComponent(returnUrl)}`
       );
